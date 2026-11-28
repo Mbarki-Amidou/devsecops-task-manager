@@ -1,0 +1,4 @@
+target/
+.sonar/
+.DS_Store
+*.class
