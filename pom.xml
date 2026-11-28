@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.5</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -18,7 +18,7 @@
     <description>Simple Task Board for DevOps project</description>
 
     <properties>
-        <java.version>17</java.version>
+        <java.version>21</java.version>
     </properties>
 
     <dependencies>
@@ -40,14 +40,6 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <!-- Required when the test JVM is newer than Byte Buddy bundled with Spring Boot 3.2.x -->
-                    <argLine>-Dnet.bytebuddy.experimental=true</argLine>
-                </configuration>
-            </plugin>
-            <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
                 <version>5.5.0.6356</version>
@@ -61,6 +53,9 @@
                         <format>HTML</format>
                         <format>JSON</format>
                     </formats>
+                    <!-- Sonatype OSS Index now requires an account and returns HTTP 401 without one.
+                         NVD remains enabled and is the source for the CVSS gate. -->
+                    <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
                     <!-- Fail the pipeline on High (7.0) and Critical findings. Do not suppress them. -->
                     <failBuildOnCVSS>7</failBuildOnCVSS>
                 </configuration>

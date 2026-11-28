@@ -1,5 +1,5 @@
 # ----- Build stage -----
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 
 # Cache dependencies separately from source for faster rebuilds
@@ -10,7 +10,7 @@ COPY src ./src
 RUN mvn -q -B -DskipTests package
 
 # ----- Run stage -----
-FROM eclipse-temurin:17-jre-jammy
+FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 
 # Run as non-root for better container security

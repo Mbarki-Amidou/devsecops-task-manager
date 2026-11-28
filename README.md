@@ -8,7 +8,7 @@ Simple Java Spring Boot app for a DevOps / DevSecOps project.
 
 ## Run locally
 
-Requires Java 17+ and Maven.
+Requires Java 21 and Maven.
 
 ```bash
 mvn spring-boot:run
