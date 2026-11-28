@@ -1,0 +1,4 @@
+com/devops/taskboard/controller/TaskController.class
+com/devops/taskboard/TaskBoardApplication.class
+com/devops/taskboard/model/Task.class
+com/devops/taskboard/service/TaskService.class

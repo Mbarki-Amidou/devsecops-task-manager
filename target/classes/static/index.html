@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Board</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a class="brand" href="/">Task Board</a>
+        <div class="links">
+            <a href="/" class="active">Tasks</a>
+            <a href="/stats.html">Stats</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Tasks</h1>
+        <p class="subtitle">Add and manage your team tasks.</p>
+
+        <div class="card">
+            <form id="task-form">
+                <div class="form-row">
+                    <label for="title">Title</label>
+                    <input id="title" name="title" type="text" placeholder="e.g. Deploy to production" required>
+                </div>
+                <div class="form-row">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="2" placeholder="Optional details..."></textarea>
+                </div>
+                <button type="submit">Add Task</button>
+            </form>
+        </div>
+
+        <ul class="task-list" id="task-list">
+            <li class="empty">Loading tasks...</li>
+        </ul>
+    </main>
+
+    <footer>Task Board — DevOps Demo Project</footer>
+
+    <script src="/js/api.js"></script>
+    <script>
+        const listEl = document.getElementById("task-list");
+        const form = document.getElementById("task-form");
+
+        function renderTasks(tasks) {
+            if (!tasks.length) {
+                listEl.innerHTML = '<li class="empty">No tasks yet. Add one above.</li>';
+                return;
+            }
+
+            listEl.innerHTML = tasks
+                .slice()
+                .sort((a, b) => a.id - b.id)
+                .map((t) => `
+                    <li class="task-item ${t.done ? "done" : ""}" data-id="${t.id}">
+                        <div class="task-content">
+                            <div class="task-title">${escapeHtml(t.title)}</div>
+                            <div class="task-desc">${escapeHtml(t.description || "")}</div>
+                            <span class="badge ${t.done ? "done" : "pending"}">
+                                ${t.done ? "Done" : "Pending"}
+                            </span>
+                        </div>
+                        <div class="task-actions">
+                            <button class="secondary" onclick="onToggle(${t.id})">
+                                ${t.done ? "Undo" : "Done"}
+                            </button>
+                            <button class="danger" onclick="onDelete(${t.id})">Delete</button>
+                        </div>
+                    </li>
+                `)
+                .join("");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function loadTasks() {
+            try {
+                const tasks = await getTasks();
+                renderTasks(tasks);
+            } catch (e) {
+                listEl.innerHTML = `<li class="empty">Error: ${e.message}</li>`;
+            }
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const title = document.getElementById("title").value.trim();
+            const description = document.getElementById("description").value.trim();
+            if (!title) return;
+            try {
+                await createTask(title, description);
+                form.reset();
+                await loadTasks();
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+
+        async function onToggle(id) {
+            try {
+                await toggleTask(id);
+                await loadTasks();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function onDelete(id) {
+            if (!confirm("Delete this task?")) return;
+            try {
+                await deleteTask(id);
+                await loadTasks();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        loadTasks();
+    </script>
+</body>
+</html>
