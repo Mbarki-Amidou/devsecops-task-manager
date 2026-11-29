@@ -74,7 +74,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker buildx build --load -t "$IMAGE:$BUILD_NUMBER" -t "$IMAGE:latest" .'
+                sh '/usr/libexec/docker/cli-plugins/docker-buildx build --load -t "$IMAGE:$BUILD_NUMBER" -t "$IMAGE:latest" .'
             }
         }
 
