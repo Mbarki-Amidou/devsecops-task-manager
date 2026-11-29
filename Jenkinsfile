@@ -9,6 +9,7 @@ pipeline {
 
     environment {
         JAVA_HOME = '/usr/lib/jvm/java-21-openjdk-amd64'
+        DOCKER_CONFIG = '/var/jenkins_home/.docker'
         IMAGE = 'ahmedmbarki/task-manager'
         // Published by the local task-manager container. Reachable from other Docker Desktop containers.
         APP_URL = 'http://host.docker.internal:8081'
