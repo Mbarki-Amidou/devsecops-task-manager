@@ -63,7 +63,7 @@ pipeline {
 
         stage('Dependency Check') {
             steps {
-                sh 'mvn -B org.owasp:dependency-check-maven:12.1.0:check'
+                sh 'mvn -B org.owasp:dependency-check-maven:12.1.0:check -DnvdValidForHours=48'
             }
             post {
                 always {

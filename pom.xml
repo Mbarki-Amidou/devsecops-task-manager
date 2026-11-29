@@ -56,6 +56,9 @@
                     <!-- Sonatype OSS Index now requires an account and returns HTTP 401 without one.
                          NVD remains enabled and is the source for the CVSS gate. -->
                     <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
+                    <!-- NIST throttles keyless NVD API downloads. Reuse a completed database for 48 hours.
+                         The CVSS gate still runs against that data. Nothing is suppressed. -->
+                    <nvdValidForHours>48</nvdValidForHours>
                     <!-- Fail the pipeline on High (7.0) and Critical findings. Do not suppress them. -->
                     <failBuildOnCVSS>7</failBuildOnCVSS>
                 </configuration>
