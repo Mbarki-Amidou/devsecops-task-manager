@@ -74,7 +74,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh '/usr/libexec/docker/cli-plugins/docker-buildx build --load -t "$IMAGE:$BUILD_NUMBER" -t "$IMAGE:latest" .'
+                sh 'DOCKER_CONFIG=/var/jenkins_home/.docker /usr/libexec/docker/cli-plugins/docker-buildx build --load -t "$IMAGE:$BUILD_NUMBER" -t "$IMAGE:latest" .'
             }
         }
 
