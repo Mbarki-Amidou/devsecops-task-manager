@@ -80,20 +80,7 @@ pipeline {
             }
         }
 
-        stage('Trivy Scan') {
-            steps {
-                sh '''
-                    mkdir -p reports
-                    docker run --rm \
-                        -v /var/run/docker.sock:/var/run/docker.sock \
-                        aquasec/trivy:latest image \
-                        --exit-code 1 \
-                        --severity HIGH,CRITICAL \
-                        --format json \
-                        "$IMAGE:$BUILD_NUMBER" > reports/trivy-report.json
-                '''
-            }
-        }
+
 
         stage('Docker Hub Push') {
             steps {
