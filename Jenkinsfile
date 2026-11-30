@@ -117,6 +117,7 @@ pipeline {
                     mkdir -p reports
                     docker run --rm \
                         -v infrastructure_jenkins_home:/var/jenkins_home \
+                        -v infrastructure_jenkins_home:/zap/wrk \
                         -w "$WORKSPACE" \
                         ghcr.io/zaproxy/zaproxy:stable \
                         zap-baseline.py -t "$APP_URL" \
